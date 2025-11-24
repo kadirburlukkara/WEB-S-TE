@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etkinlik Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="nav-logo">📅 Etkinlikler</div>
+        <div class="nav-links">
+            <button id="nav-home" class="active">Ana Sayfa</button>
+            <button id="nav-profile">Profilim</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="home-section">
+            <button id="show-create-modal-btn">➕ Etkinlik Oluştur</button>
+            <div id="events-container">
+                <p>Yükleniyor...</p>
+            </div>
+        </div>
+
+        <div id="profile-section">
+            <div class="profile-card">
+                <div class="profile-avatar">👤</div>
+                <h3>Profilim</h3>
+                <input type="text" id="profile-name-input" placeholder="Ad">
+                <input type="text" id="profile-surname-input" placeholder="Soyad">
+                <p class="profile-email" id="profile-email-text">...</p>
+                <button id="update-profile-btn">Bilgileri Güncelle</button>
+                <button id="logout-btn">Güvenli Çıkış Yap</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="create-event-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-create-modal">&times;</span>
+            <h2 style="margin-top:0;">Yeni Etkinlik</h2>
+            <label>Başlık</label><input type="text" id="event-title">
+            <label>Tarih</label><input type="date" id="event-date">
+            <label>Yayında Kalma Süresi</label>
+            <select id="event-duration">
+                <option value="0.5">🚀 30 Saniye (Test)</option>
+                <option value="180">3 Saat</option>
+                <option value="1440" selected>24 Saat</option>
+                <option value="2880">48 Saat</option>
+            </select>
+            <label>Sınır (Opsiyonel)</label><input type="number" id="event-limit" min="1">
+            <label>Açıklama</label><textarea id="event-desc"></textarea>
+            <button id="save-event-btn">Yayınla</button>
+        </div>
+    </div>
+
+    <div id="edit-event-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-edit-modal">&times;</span>
+            <h2 style="margin-top:0;">Düzenle</h2>
+            <input type="hidden" id="edit-event-id">
+            <label>Başlık</label><input type="text" id="edit-event-title">
+            <label>Tarih</label><input type="date" id="edit-event-date">
+            <label>Sınır</label><input type="number" id="edit-event-limit" min="1">
+            <label>Açıklama</label><textarea id="edit-event-desc"></textarea>
+            <button id="update-event-btn" style="background-color: #f0ad4e;">Güncelle</button>
+        </div>
+    </div>
+
+    <div id="participants-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-participants-modal">&times;</span>
+            <h3>Katılımcılar</h3>
+            <div id="participants-list">...</div>
+        </div>
+    </div>
+
+    <script type="module" src="panel.js"></script>
+</body>
+
+</html>

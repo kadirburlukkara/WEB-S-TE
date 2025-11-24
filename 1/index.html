@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap - Etkinlik Platformu</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4285F4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .secondary-btn {
+            background-color: #4CAF50;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            color: #888;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div id="login-section">
+            <h2>Giriş Yap</h2>
+            <input type="email" id="login-email" placeholder="Email">
+            <input type="password" id="login-password" placeholder="Şifre">
+            <button id="login-btn">Giriş Yap</button>
+            <div class="divider">Hesabın yok mu?</div>
+            <button class="secondary-btn" onclick="toggleForms()">Kayıt Ol</button>
+        </div>
+        <div id="signup-section" style="display: none;">
+            <h2>Yeni Hesap</h2>
+            <input type="text" id="signup-name" placeholder="Adınız">
+            <input type="text" id="signup-surname" placeholder="Soyadınız">
+            <input type="email" id="signup-email" placeholder="Email">
+            <input type="password" id="signup-password" placeholder="Şifre">
+            <button id="signup-btn">Kayıt Ol</button>
+            <div class="divider">Zaten hesabın var mı?</div>
+            <button class="secondary-btn" onclick="toggleForms()">Giriş Yap</button>
+        </div>
+    </div>
+    <script>
+        function toggleForms() {
+            const l = document.getElementById('login-section'); const s = document.getElementById('signup-section');
+            if (l.style.display === 'none') { l.style.display = 'block'; s.style.display = 'none'; }
+            else { l.style.display = 'none'; s.style.display = 'block'; }
+        }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
